@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дүйнөнүн 7 Керемети</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        .widget {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: slideIn 1s ease-out;
+        }
+        
+        .widget h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+        
+        .widget p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .wonder-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .wonder-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .wonder-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .wonder-item:hover .wonder-image {
+            transform: scale(1.05);
+        }
+        
+        .wonder-caption {
+            padding: 1rem;
+            text-align: center;
+            background: #2c3e50;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Модалдык терезе */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 10px;
+            overflow: hidden;
+            animation: slideUp 0.5s;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            padding: 1.5rem;
+            position: relative;
+        }
+        
+        .modal-header h2 {
+            margin: 0;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: #e74c3c;
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-section h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .wonder-item:nth-child(1) { animation-delay: 0.1s; }
+        .wonder-item:nth-child(2) { animation-delay: 0.2s; }
+        .wonder-item:nth-child(3) { animation-delay: 0.3s; }
+        .wonder-item:nth-child(4) { animation-delay: 0.4s; }
+        .wonder-item:nth-child(5) { animation-delay: 0.5s; }
+        .wonder-item:nth-child(6) { animation-delay: 0.6s; }
+        .wonder-item:nth-child(7) { animation-delay: 0.7s; }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Дүйнөнүн 7 Керемети</h1>
+            <p>Байыркы дүйнөнүн эң кереметтүү курулуштарынын галереясы</p>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="widget">
+            <h2>Дүйнөнүн 7 керемети жөнүндө</h2>
+            <p>Дүйнөнүн 7 керемети - бул байыркы гректер тарабынан тандалып алынган, байыркы дүйнөдөгү эң кереметтүү курулуштардын тизмеси. Бул тизм эң алгач грек тарыхчысы Геродот тарабынан сунуш кылынган жана кийинчерээк башка авторлор тарабынан кабыл алынган.</p>
+            <p>Бул кереметтердин көбү бүгүнкү күндө жок, бирок алар байыркы цивилизациялардын инженердик жана архитектуралык жетишкендиктеринин күчүн көрсөтүп турат. Ар бир керемет өзүнүн уникалдуу тарыхы, курулуш технологиясы жана маданият үчүн мааниси менен бай материалды сунуш кылат.</p>
+        </section>
+        
+        <section class="gallery">
+            <div class="wonder-item" onclick="openModal('pyramid')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Kheops-Pyramid.jpg/800px-Kheops-Pyramid.jpg" alt="Гизе пирамидасы" class="wonder-image">
+                <div class="wonder-caption">Гизе пирамидасы</div>
+            </div>
+            
+            <div class="wonder-item" onclick="openModal('gardens')">
+                <img src="https://massaget.kz/userdata/uploads/u75670/1604432479_l.jpg"  class="wonder-image" alt="Вавилондун асманга чыккан бактары">
+                <div class="wonder-caption">Вавилондун асманга чыккан бактары</div>
+            </div>
+            
+            <div class="wonder-item" onclick="openModal('temple')">
+                <img src="https://velikolepniy-vek.com/uploads/cache/Galleries/photos_11/52f8e2_w1200.jpg"  alt="Артемида храмы" class="wonder-image">
+                <div class="wonder-caption">Артемида храмы</div>
+            </div>
+            
+            <div class="wonder-item" onclick="openModal('zeus')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/66/Le_Jupiter_Olympien_ou_l%27art_de_la_sculpture_antique.jpg" alt="Зевс статуясы" class="wonder-image">
+                <div class="wonder-caption">Зевс статуясы</div>
+            </div>
+            
+            <div class="wonder-item" onclick="openModal('mausoleum')">
+                <img src="https://stakan4ik.ru/images/news/news_2017022621310212.jpg"  alt="Мавзолей Галикарнас" class="wonder-image">
+                <div class="wonder-caption">Мавзолей Галикарнас</div>
+            </div>
+            
+            <div class="wonder-item" onclick="openModal('colossus')">
+                <img src="https://www.hotimsk.by/wp-content/uploads/2019/08/1-1-1.jpg"  alt="Родос колоссу" class="wonder-image">
+                <div class="wonder-caption">Родос колоссу</div>
+            </div>
+            
+            <div class="wonder-item" onclick="openModal('lighthouse')">
+                <img src="https://putidorogi-nn.ru/images/stories/7_chudes_sveta/aleksandriyskiy-mayak_3.jpg" alt="Александрия маягы" class="wonder-image">
+                <div class="wonder-caption">Александрия маягы</div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Дүйнөнүн 7 Керемети. Бардык укуктар корголгон.</p>
+        </div>
+    </footer>
+    
+    <div id="pyramid" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Гизе пирамидасы</h2>
+                <span class="close-btn" onclick="closeModal('pyramid')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Kheops-Pyramid.jpg/800px-Kheops-Pyramid.jpg" alt="Гизе пирамидасы" class="modal-image">
+                
+                <div class="info-section">
+                    <h3>Жалпы маалымат</h3>
+                    <p>Гизе пирамидасы - Египеттин Гизе платосунда жайгашкан, фараон Хеопс (Хуфу) үчүн б.з.ч. 2580-2560-жылдары курулган байыркы пирамида. Бул дүйнөнүн 7 кереметинин ичинен азыркыга чейин сакталып калган жалгыз курулуш.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Мамлекет жана тарыхы</h3>
+                    <p><strong>Мамлекет: Байыркы Египет (азыркы Египет)</strong></p>
+                    <p>Гизе пирамидасы байыркы египет цивилизациясынын эң улуу архитектуралык жетишкендиктеринин бири болуп саналат. Пирамида фараон Хеопстун күмбөзү катары курулган жана анын өлгөндөн кийинки жашоосуна даярдоо үчүн иштелип чыккан. Пирамиданын курулушу 20 жылга жакын узактыкка созулган деп эсептелет. Ал 2,3 миллиондан ашык таш блоктордон турат, ар бир блоктун орточо салмагы 2,5 тонна. Баштапкы бийиктиги 146,6 метр болгон, бирок азыркы учурда 138,8 метрге чейин төмөндөгөн.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Кантип пайда болгон?</h3>
+                    <p>Пирамиданын курулуш технологиясы тууралуу бир нече теориялар бар. Кеңири таралган теория боюнча, египет инженерлери таш блокторду ташoo үчүн чоң рампаларды колдонушкан. Бул рампалар пирамиданын бийиктиги менен кошо өсүп, блокторду жогору көтөрүүгө мүмкүндүк берген.Пирамиданын ички түзүлүшү өтө татаал: фараондун кабыр чаты, ханышанын кабыр чаты, чоң галерея жана башка бөлмөлөрдөн турат. Пирамиданын төрт тарабы дүйнөнүн төрт багытына так карайт, бул байыркы египеттердин астрономиялык билимдеринин жогорку деңгээлин көрсөтөт.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gardens" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Вавилондун асманга чыккан бактары</h2>
+                <span class="close-btn" onclick="closeModal('gardens')">&times;</span>
+            </div>
+            <div class="modal-body">
+                 <img src="https://massaget.kz/userdata/uploads/u75670/1604432479_l.jpg" class="modal-image" alt="Вавилон асма бактары">      
+                <div class="info-section">
+                    <h3>Жалпы маалымат</h3>
+                    <p>Вавилондун асманга чыккан бактары - байыркы Вавилондо Навуходоносор II падышасы тарабынан б.з.ч. 600-жылдар ченинде курулган деп эсептелген бактар. Алардын так жайгашкан жери белгисиз, жана азыркы күндө алардын бар болгондугу да кээбир тарыхчылар тарабынан шектенүүгө алынат.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Мамлекет жана тарыхы</h3>
+                    <p><strong>Мамлекет:  Байыркы Вавилония (азыркы Ирак)</strong></p>
+                    <p>Асманга чыккан бактар Вавилон падышасы Навуходоносор II тарабынан анын жүрөгү өткөн жубайы Амитис үчүн курулган деп эсептелет. Амитис Мидия тоолуу аймагында өскөн, Вавилондун тегиз ландшафты ага унаа эмес болгон. Падыша ага өзүнүн мекенинин ландшафтын эстеген жер түзүүнү буйруган. Бактар тууралуу эң байыркы жазылган булактар грек авторлоруна таандык, алар бактарды көргөн деп эсептелет. Бирок, Вавилондук булактарда бактар тууралуу эч кандай маалымат жок, бул алардын бар болгондугуна шек туудурат.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Кантип пайда болгон?</h3>
+                    <p>Эгер бактар чындыгында болгон болсо, алар инженердик жактан өтө татаал курулуш болушу керек эле. Грек тарыхчысы Страбондун сүрөттөөсү боюнча, бактар террасалар системасынан турушкан, ар бир терраса колонналар менен кармалып турган. Сугаруу системасы өтө татаал болгон - Евфрат дарыясынан суу аркылуу жогору көтөрүлүп, террасалар аркылуу агып түшкөн. Бул үчүн архимед винт сыяктуу механизмдер колдонулган болушу мүмкүн. Бактарда ар түрдүү дарактар, гүлдөр жана башка өсүмдүктөр өстүрүлгөн, алар Вавилондун ысык жана кургак климатында жашоого ылайыктуу эмес болгон.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+      <div id="temple" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Артемида храмы</h2>
+                <span class="close-btn" onclick="closeModal('temple')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://velikolepniy-vek.com/uploads/cache/Galleries/photos_11/52f8e2_w1200.jpg"  alt="Артемида храмы" class="modal-image">
+                
+                <div class="info-section">
+                    <h3>Жалпы маалымат</h3>
+                    <p>Артемида храмы - байыркы грек шаары Эфесте (азыркы Түркия) жайгашкан, Артемида кудайына арналган улуу храм. Храм б.з.ч. 550-жылы курулуп, б.з.ч. 356-жылы Герострат тарабынан күйгүзүлгөн. Кийинчерээк кайра курулган, бирок б.з.ч. 268-жылы готтор тарабынан талкаланган.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Мамлекет жана тарыхы</h3>
+                    <p><strong>Мамлекет: Байыркы Греция (азыркы Түркия)</strong></p>
+                    <p>Артемида храмы Эфестеги эң маанилүү диний борбор болгон. Эфес шаары Иониянын (байыркы Грециянын бир бөлүгү) эң бай шаарларынын бири болгон, ал эми Артемида - аңчылык, жапайы табият жана ай кудайы. Храмдын биринчи версиясы Лидия падышасы Крез тарабынан каржыланган. Храм б.з.ч. 356-жылы Герострат тарабынан күйгүзүлгөн, ал өзүнүн ысымын тарыхка калтыруу үчүн муну кылган. Ошол эле түнү Македониялык Александр туулган, ал кийинчерээк храмды кайра курууну сунуш кылган, бирок эфестиктер "бир кудай башка кудайга храм кура албайт" деп, бул сунушту четке кагышкан.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Кантип пайда болгон?</h3>
+                    <p>Артемида храмы байыркы дүйнөдөгү эң ири мрамор храмдардын бири болгон. Анын негизги архитектору Кносс шаарынан болгон Херсифрон жана анын уулу Метаген эсептелет. Храм 115 метр узундукта жана 55 метр тууралыкта болгон, ал 127 мармер колонна менен курчалган. Ар бир колонна 18 метр бийиктикте болгон. Храмдын ичи Артемиданын статуясы менен кооздолгон, ал алтын, күмүш жана кара жыгачтан жасалган. Храмдын курулушу байыркы дүйнөдөгү эң маанилүү инженердик иштердин бири болгон. Анын негизи батпактуу жерге салынган, бул курулуштун туруктуулугун камсыз кылган. Колонналарды орнотуу үчүн татаал механизмдер колдонулган, алардын кээ бир ыкмалары азыр дагы толук түшүнүлгөн эмес.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="zeus" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Зевс статуясы</h2>
+                <span class="close-btn" onclick="closeModal('zeus')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/66/Le_Jupiter_Olympien_ou_l%27art_de_la_sculpture_antique.jpg"  alt="зевс статуясы" class="modal-image">
+                
+                <div class="info-section">
+                    <h3>Жалпы маалымат</h3>
+                    <p>Зевс Статуясы - Батыш дүйнөсүнүн 7 кереметинин бири, грек мифологиясынын башкы кудайы Зевске арналган колоссалдуу скульптура. Ал б.з.ч. 432-жылы Олимпия шаарындагы (азыркы Греция) Зевс храмынын ичине орнотулган.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Мамлекет жана тарыхы</h3>
+                    <p><strong>Мамлекет: Батыш Греция (азыркы Греция)</strong> </p>
+                    <p>Бул статуя атактуу грек скульптору Фидий тарабынан жаратылган. Ал Олимпия оюндарынын борбору болгон Олимпиядагы храмга орнотулуп, байыркы гректердин динге болгон ишеними менен чеберчилигинин эң жогорку үлгүсү катары саналган. Статуя слон сөөгү менен алтындан жасалып, асмандын падышасы отурган абалда сүрөттөлгөн. Статуянын бийиктиги 12-13 метр болгон деп эсептелет. Фидий Зевсти отурган абалда сүрөттөгөн, анткени анын бийиктиги тик турган учурда храмдын тобесин тешип кетмек болмок. Зевстин оң колунда жеңиш персти Ника, сол колунда болсо кудайлардык бийликти билдирген аспап турган.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Кантип пайда болгон?</h3>
+                    <p>Статуянын жасалыш процесси өтө татаал болгон. Негизги материал катары слон сөөгү колдонулган, ал эми кийимдери жана жасалгалары алтын менен капталган. Статуянын чоңдугуна карабастан, аны бөлүктөргө бөлүп, храмдын ичине алып барып, жайгаштырышкан. Алтындын ийкемдүүлүгү жана слон сөөгүнүн бекемдиги чебердерге кудайдын деталдарын так жана кооз жасоого мүмкүндүк берген. Статуя б.з.ч. 5-кылымдын ортосунда бүткөн жана кийинки 800 жыл бою көптөгөн адамдар тарабынан көрүлгөн.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+  <div id="mausoleum" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Мавзолей Галикарнас</h2>
+                <span class="close-btn" onclick="closeModal('mausoleum')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://stakan4ik.ru/images/news/news_2017022621310212.jpg"  alt="Мавзолей Галикарнас" class="modal-image">
+                
+                <div class="info-section">
+                    <h3>Жалпы маалымат</h3>
+                    <p>Галикарнастагы Мавзолей - Кария өлкөсүнүн падышасы Мавсолдун күмбөзү. Б.з.ч. 353-жылы курулуп, дүйнөнүн 7 кереметинин бири болгон. Анын аты "мавзолей" деген сөздүн келип чыгышы болуп саналат.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Мамлекет жана тарыхы</h3>
+                    <p><strong>Мамлекет:  Кария (азыркы Түркия, Бодрум)</strong> </p>
+                    <p>Мавзолей падыша Мавсол өлгөндөн кийин анын аялы жана бир тууганы Артемисия тарабынан курула баштаган. Ал заманбап архитектуралык стилдердин аралашмасы болгон: грек, ливиялык жана египеттик элементтерди бириктирген. Курулуш үч бөлүктөн турат: төрт бурчтуу негиз, ортосундагы колонналар менен курчалган бөлүк жана пирамида сымал шатыр. Мавзолейдин жалпы бийиктиги 45 метрге жакын болгон. Стеналары атактуу грек скульпторлору тарабынан жасалган рельефтер жана статуялар менен кооздолгон.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Кантип пайда болгон?</h3>
+                    <p>Мавзолейдин курулушу үчүн эң жакшы материалдар тандалган: ак мрамор, күрөң таш жана жашыл таш. Анын архитектуралык дизайны бир нече чебердин чыгармачылыгын бириктирген. Курулушту Мавсолдун өлүмүнөн кийин аялы уланткан, бирок ал дагы курулуш бүтөөрдөн мурун каза болгон. Мавзолей жер титирөөлөрдөн улам бүлүнгөн, бирок анын калдыктары орто кылымдарда рыцарьдар тарабынан чегилген.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+ <div id="colossus" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Родос колоссу</h2>
+                <span class="close-btn" onclick="closeModal('colossus')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://putidorogi-nn.ru/images/stories/7_chudes_sveta/koloss-rodosskiy_3.jpg" alt="Родос колоссу" class="modal-image">
+                
+                <div class="info-section">
+                    <h3>Жалпы маалымат</h3>
+                    <p>Родос Колоссу - Гелиос күн кудайынын колоссалдуу статуясы, ал б.з.ч. 280-жылы Родос аралынын борбору Родос шаарынын портуна орнотулган. Дүйнөнүн 7 кереметинин бири.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Мамлекет жана тарыхы</h3>
+                    <p><strong>Мамлекет: Родос (азыркы Греция)</strong> </p>
+                    <p>Статуя Родостун Македония падышасы Деметрийге каршы ийгиликтүү коргонуусунун урматына курулган. Колдуу душмандан тартып алынган трофейлерди сатуунун акчасына Родостун ээлиги Гелиос кудайынын улуу статуясын курдурушкон. Колоссун бийиктиги 33 метрге жеткен, ал күмүш сыяктуу эле баалуу болбогон темирден, жезден жана колодон жасалган. Статуя порттун эки тарабындагы пиедestалдарга буттары менен таянып турган деп божомолдонот, бирок бул так эмес. Ал порттун бир тарабында гана турган, ал эми кемелер анын астынан өткөн.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Кантип пайда болгон?</h3>
+                    <p>Статуяны куруу 12 жылга созулган. Анын ички каркасы темирден жасалып, сырты бронз пластиналар менен капталган. Курулуш ыкмасы заманбап курулуштарга окшош: алмак-салмак бөлүктөрдү коюу менен бүткөн. Б.з.ч. 226-жылы болгон күчтүү жер титирөөдө Колосс бүлүнүп, жерге кулап түшкөн.</p>
+                </div>
+            </div>
+        </div>
+    </div>    
+    
+ <div id="lighthouse" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Александрия маягы</h2>
+                <span class="close-btn" onclick="closeModal('lighthouse')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://putidorogi-nn.ru/images/stories/7_chudes_sveta/aleksandriyskiy-mayak_3.jpg" alt="Александрия маягы" class="modal-image">
+                
+                <div class="info-section">
+                    <h3>Жалпы маалымат</h3>
+                    <p>Александрия Маягы - дүйнөдөгү эң бийик маяктардын бири, б.з.ч. 283-жылы Египеттин Александрия шаарынын жанындагы Фарос аралына курулган. Ал 1500 жылга жакын иштеп, дүйнөнүн 7 кереметинин бири болгон.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Мамлекет жана тарыхы</h3>
+                    <p><strong>Мамлекет: Птолемейлер доору (азыркы Египет)</strong> </p>
+                    <p>Маякты курууну Птолемей I Сотер баштап, анын уулу Птолемей II Филадельф бүтүргөн. Ал деңиз саякатчыларына жардам берүү үчүн жана Александрия шаарынын байлыгын көрсөтүү үчүн курулган. Маяк үч бөлүктөн турган: төрт бурчтуу негиз, сегиз бурчтуу ортоңку бөлүк жана тегерек чоң лампы бар жогорку бөлүк. Анын бийиктиги 120-140 метр аралыгында болгон, бул аны мезгилдеги эң бийик курулуштардын бири кылган.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Кантип пайда болгон?</h3>
+                    <p>Маяк ак таштардан курулган. Анын ичинде отун көтөрүү үчүн эшик сымал жол болгон. Түнүн ичинде отту күйгүзүп, түтүк аркылуу чагылдыргыч системасы менен жарыкты алыскы аралдарга чейин жеткиришкен. Күндүзү болсо түтүн менен жылдыз сыяктуу белгилер берген. Маяк бир нече жер титирөөдөн кийин бүлүнгөн, бирок анын дизайны башка маяктарга үлгү болуп калган.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        window.onclick = function(event) {
+            const modals = document.getElementsByClassName('modal');
+            for (let i = 0; i < modals.length; i++) {
+                if (event.target == modals[i]) {
+                    modals[i].style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        }
+        
+        document.onkeydown = function(evt) {
+            evt = evt || window.event;
+            if (evt.keyCode == 27) {
+                const modals = document.getElementsByClassName('modal');
+                for (let i = 0; i < modals.length; i++) {
+                    modals[i].style.display = 'none';
+                }
+                document.body.style.overflow = 'auto';
+            }
+        };
+    </script>
+</body>
+</html>
